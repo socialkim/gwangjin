@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 복습 페이지 · 세종사이버대 × 광진구청 수료식 특강</title>
+<meta name="description" content="2026.12.05 세종사이버대학교 × 광진구청 AI 교육 수료식 특강 후 따라 하기 페이지(광진구민용)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink-1:#151515; --ink-2:#3F3F46; --ink-3:#71717A;
+  --bg:#F5F5F3; --surface:#FFFFFF; --line:#E7E5E4; --soft:#F5F5F3;
+  --accent:#C2362C;
+  --ok:#12A150;
+  --scale:1;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale)); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink-2);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.65; word-break:keep-all; overflow-wrap:anywhere}
+a{color:var(--accent)}
+img{max-width:100%; height:auto; display:block}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 120px}
+
+/* 머리 */
+.top{padding:28px 0 8px}
+.eyebrow{font-size:.8125rem; color:var(--ink-3); letter-spacing:.01em}
+h1{font-size:1.25rem; line-height:1.35; color:var(--ink-1); margin:6px 0 6px; font-weight:800}
+.lead{margin:0; font-size:1rem}
+
+/* 히어로 */
+.hero{background:var(--surface); border-radius:var(--r); padding:24px 20px; margin:24px 0 0; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.hero .tag{display:inline-block; font-size:.8125rem; font-weight:700; color:var(--accent); background:var(--bg); border-radius:999px; padding:3px 12px}
+.hero h2{font-size:2rem; line-height:1.35; color:var(--ink-1); margin:12px 0 6px; font-weight:800}
+.hero p{margin:0 0 16px}
+
+/* 칩 */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px}
+.chip{font:inherit; font-size:1rem; font-weight:600; color:var(--ink-2); background:var(--soft); border:1px solid var(--line);
+  border-radius:999px; padding:8px 14px; min-height:40px; cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink-1); color:var(--surface); border-color:var(--ink-1)}
+.chips-label{font-size:.8125rem; color:var(--ink-3); margin:0 0 6px}
+
+/* 프롬프트 상자 */
+.prompt{position:relative; margin:0 0 6px}
+.prompt textarea{width:100%; font:inherit; font-size:1.0625rem; line-height:1.6; color:var(--ink-1);
+  background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px 14px 56px; resize:vertical; min-height:120px}
+.prompt textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+.copy{position:absolute; right:10px; bottom:10px; font:inherit; font-size:1rem; font-weight:700; color:var(--surface); background:var(--accent);
+  border:0; border-radius:10px; padding:9px 16px; min-height:40px; cursor:pointer}
+.hint{font-size:.8125rem; color:var(--ink-3); margin:0}
+.path{margin:0 0 4px; color:var(--ink-1)}
+.block figure{margin:12px 0 0}
+.dots i{width:22px}
+
+/* 진행 */
+.progress{display:flex; align-items:center; gap:12px; margin:28px 0 8px}
+.progress strong{font-size:1.0625rem; color:var(--ink-1)}
+.dots{display:flex; gap:6px}
+.dots i{width:28px; height:8px; border-radius:4px; background:var(--line); display:block}
+.dots i.on{background:var(--ok)}
+
+/* 단계 카드 */
+.step{background:var(--surface); border-radius:var(--r); padding:24px 20px; margin:16px 0 0; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.step-head{display:flex; gap:12px; align-items:flex-start}
+.num{flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:var(--ink-1); color:var(--surface); font-weight:800; display:flex; align-items:center; justify-content:center}
+.step h3{font-size:1.25rem; line-height:1.35; color:var(--ink-1); margin:2px 0 4px; font-weight:800}
+.where{font-size:.875rem; margin:0}
+.where a{font-weight:700}
+.block{margin-top:20px}
+.block h4{font-size:1rem; color:var(--ink-1); margin:0 0 8px; font-weight:700}
+.tips{margin:0; padding-left:1.1em}
+.tips li{margin:4px 0}
+.done{font:inherit; font-size:1rem; font-weight:700; margin-top:20px; width:100%; min-height:48px; border-radius:12px; cursor:pointer;
+  background:var(--surface); color:var(--ink-1); border:1.5px solid var(--ink-1)}
+.done[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:var(--surface)}
+
+/* 실제 화면 */
+details.real{margin-top:20px; border-radius:12px; background:var(--soft)}
+details.real summary{cursor:pointer; list-style:none; padding:14px 16px; font-weight:700; color:var(--ink-1); display:flex; justify-content:space-between; align-items:center}
+details.real summary::-webkit-details-marker{display:none}
+details.real summary::after{content:"펼치기 ▾"; font-size:.8125rem; color:var(--ink-3); font-weight:600}
+details.real[open] summary::after{content:"접기 ▴"}
+.real-body{padding:0 16px 16px}
+figure{margin:0 0 20px}
+figure img{border-radius:10px; border:1px solid var(--line); background:var(--surface)}
+figcaption{font-size:.875rem; color:var(--ink-2); margin-top:6px}
+figcaption b{color:var(--ink-1)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.grid2 figure{margin:0}
+.quote{background:var(--surface); border-left:3px solid var(--ink-1); border-radius:0 10px 10px 0; padding:12px 14px; margin:0 0 20px; font-size:1rem; color:var(--ink-1)}
+.quote small{display:block; color:var(--ink-3); font-size:.8125rem; margin-bottom:4px}
+
+/* 섹션 */
+.sec{margin-top:48px}
+.sec > h2{font-size:1.25rem; color:var(--ink-1); margin:0 0 4px; font-weight:800}
+.sec > p.sub{margin:0 0 16px; color:var(--ink-3); font-size:.875rem}
+.rows{display:grid; gap:12px}
+.row{background:var(--surface); border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.row .who{font-weight:800; color:var(--ink-1); font-size:1.0625rem}
+.row dl{margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:1rem}
+.row dt{color:var(--ink-3)}
+.row dd{margin:0}
+.line-copy{display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; background:var(--soft); border-radius:10px; padding:8px 8px 8px 12px}
+.line-copy span{color:var(--ink-1); font-weight:600}
+.line-copy button{font:inherit; font-size:.875rem; font-weight:700; border:0; background:var(--ink-1); color:var(--surface); border-radius:8px; padding:8px 12px; min-height:38px; cursor:pointer; flex:0 0 auto}
+.safety{counter-reset:s; display:grid; gap:12px}
+.safety .row{padding-left:56px; position:relative}
+.safety .row::before{counter-increment:s; content:"0" counter(s); position:absolute; left:16px; top:15px; font-weight:800; color:var(--accent)}
+.safety .row b{color:var(--ink-1); font-size:1.0625rem}
+.safety .row p{margin:4px 0 0}
+.note{margin:12px 0 0; color:var(--ink-1); font-weight:600}
+details.more{background:var(--surface); border-radius:12px; margin-top:12px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.more summary{cursor:pointer; padding:16px; font-weight:800; color:var(--ink-1); font-size:1.0625rem; list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▾"; color:var(--ink-3)}
+details.more[open] summary::after{content:" ▴"}
+.more-body{padding:0 16px 16px}
+.more-body ol{padding-left:1.2em; margin:8px 0}
+.src-list{font-size:.875rem; padding-left:1.1em; margin:6px 0 0}
+.btn-link{display:inline-block; margin-top:8px; font-weight:700; text-decoration:none; background:var(--bg); color:var(--accent); border-radius:10px; padding:10px 14px}
+
+/* 책 · 홈페이지 */
+.adbar{background:var(--ink-1)}
+.adbar div{max-width:720px; margin:0 auto; padding:8px 16px; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap}
+.adbar a{font-size:.8125rem; font-weight:700; text-decoration:none; border-radius:999px; padding:7px 14px; white-space:nowrap; color:var(--surface); box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.adbar a.bk{background:var(--surface); color:var(--accent); box-shadow:none}
+.follow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.follow .fc{background:var(--surface); border-radius:var(--r); padding:18px; box-shadow:0 1px 2px rgba(0,0,0,.04); display:flex; flex-direction:column}
+.follow .k{font-size:.8125rem; font-weight:700; color:var(--accent)}
+.follow h3{font-size:1.125rem; line-height:1.35; color:var(--ink-1); font-weight:800; margin:4px 0 6px}
+.follow p{margin:0 0 14px; flex:1}
+.follow a.go{display:flex; align-items:center; justify-content:center; font-weight:700; text-decoration:none; border-radius:10px; padding:11px 16px; min-height:44px; color:#fff}
+.follow a.yt{background:#E02F2F}
+.follow a.ka{background:#FEE500; color:#191919}
+@media (max-width:560px){.follow{grid-template-columns:1fr}}
+.bookad{display:flex; gap:20px; align-items:center; background:var(--surface); border-radius:var(--r); padding:20px; margin-top:40px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.bookad img{width:128px; flex:0 0 128px}
+.bookad .k{font-size:.8125rem; font-weight:700; color:var(--accent)}
+.bookad h3{font-size:1.25rem; line-height:1.35; color:var(--ink-1); font-weight:800; margin:4px 0 6px}
+.bookad p{margin:0 0 12px}
+.bookad .bt{display:flex; gap:8px; flex-wrap:wrap}
+.bookad .bt a{font-weight:700; text-decoration:none; border-radius:10px; padding:11px 16px; min-height:44px}
+.bookad .bt a.buy{background:var(--accent); color:#fff}
+.bookad .bt a.home{background:var(--bg); color:var(--ink-1)}
+@media (max-width:479px){
+  .bookad{flex-direction:column; text-align:center}
+  .bookad img{width:150px; flex-basis:auto}
+  .bookad .bt{justify-content:center}
+}
+
+footer{margin-top:56px; font-size:.875rem; color:var(--ink-3)}
+footer p{margin:4px 0}
+
+/* 글자 크기 · 알림 */
+.font-ctrl{position:fixed; right:12px; bottom:12px; display:flex; gap:6px; z-index:10}
+.font-ctrl button{font:inherit; font-weight:800; width:48px; height:48px; border-radius:12px; border:0; background:var(--ink-1); color:var(--surface); box-shadow:0 1px 4px rgba(0,0,0,.08); cursor:pointer}
+.toast{position:fixed; left:50%; bottom:76px; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--ink-1); color:var(--surface);
+  padding:10px 18px; border-radius:999px; font-weight:700; font-size:.875rem; transition:.2s; pointer-events:none; z-index:11}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (min-width:640px){
+  .hero,.step{padding:28px}
+}
+</style>
+</head>
+<body>
+<div class="adbar"><div>
+  <a class="bk" href="https://product.kyobobook.co.kr/detail/S000221773230" target="_blank" rel="noopener">『AI 2027』 책 보기 ↗</a>
+  <a href="https://www.youtube.com/@newsduk?sub_confirmation=1" target="_blank" rel="noopener">뉴스덕 구독 ↗</a>
+  <a href="https://open.kakao.com/o/gQiVg8Bh" target="_blank" rel="noopener">오픈채팅방 ↗</a>
+  <a href="https://www.itcl.kr" target="_blank" rel="noopener">ITCL 홈페이지 ↗</a>
+</div></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">세종사이버대학교 × 광진구청 · 수료식 특강 · 2026.12.05 · 김덕진</div>
+  <h1>수료를 축하드립니다.<br>이제 내 폰에서 해 볼 차례</h1>
+  <p class="lead">광진구민 여러분이 오늘 특강에서 본 것을 집에서 그대로 따라 하는 페이지입니다. 챗GPT 무료 계정이면 충분합니다.</p>
+</header>
+
+<!-- 1층: 오늘 밤 딱 하나 -->
+<section class="hero" aria-labelledby="hero-t">
+  <span class="tag">오늘 밤 딱 하나</span>
+  <h2 id="hero-t">내 일 한 줄, AI에게 맡겨 보세요</h2>
+  <p>내 자리를 고르면 문장이 채워집니다. 복사해서 챗GPT에 붙여 넣으세요.</p>
+  <p class="chips-label">나는</p>
+  <div class="chips" data-target="p-hero">
+    <button class="chip" data-fill="나는 대학교 2학년입니다. 기말 조별 발표 역할 나누기를 하려고 해요.">학생</button>
+    <button class="chip" data-fill="나는 직장인입니다. 연말 송년회 공지를 쓰려고 해요.">직장인</button>
+    <button class="chip" data-fill="나는 반찬가게를 돕는 가족입니다. 단골손님께 연말 문자를 보내려고 해요.">사장님 · 가족</button>
+    <button class="chip" data-fill="나는 중학생 아이를 둔 부모입니다. 아이와 AI 사용 규칙을 정하려고 해요.">부모님</button>
+    <button class="chip" data-fill="나는 60대입니다. 다음 달 동창 모임 안내 문자를 쓰려고 해요.">어르신</button>
+  </div>
+  <div class="prompt">
+    <textarea id="p-hero" rows="5" aria-label="맡길 일 한 줄" data-tail="바로 하지 말고 꼭 필요한 질문을 먼저 3개만 해 주세요. 모르는 것은 '확인 필요'라고 적어 주세요.">나는 [누구]입니다. [내일 할 일]을 하려고 해요.
+바로 하지 말고 꼭 필요한 질문을 먼저 3개만 해 주세요. 모르는 것은 '확인 필요'라고 적어 주세요.</textarea>
+    <button class="copy" data-copy="p-hero">복사</button>
+  </div>
+  <p class="hint">[ ] 자리는 직접 고쳐 써도 됩니다. AI가 질문하면 번호만 골라 답하세요.</p>
+</section>
+
+<!-- 2층: 진행 -->
+<div class="progress" aria-live="polite">
+  <strong>따라 하기 <span id="cnt">0</span> / 7</strong>
+  <div class="dots" aria-hidden="true"><i data-dot="s1"></i><i data-dot="s2"></i><i data-dot="s3"></i><i data-dot="s4"></i><i data-dot="s5"></i><i data-dot="s6"></i><i data-dot="s7"></i></div>
+</div>
+
+<section class="step" id="s1">
+  <div class="step-head"><div class="num">1</div><div><h3>말로 걸어 보기</h3><p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> 앱 · 무료</p></div></div>
+
+  <div class="block"><h4>글 쓰는 칸 오른쪽, 버튼 두 개</h4>
+    <ul class="tips">
+      <li><b>마이크 모양:</b> 누르고 말하면 글자로 받아 적어 줍니다. 내가 한 말을 보고 고칠 수 있습니다.</li>
+      <li><b>소리 파동 모양:</b> 전화 통화처럼 말로 주고받습니다. 중간에 "아니, 그거 말고" 하고 끼어들어도 됩니다.</li>
+    </ul></div>
+  <div class="block"><h4>마이크를 누르고 그대로 읽어 보세요</h4>
+    <div class="chips" data-target="p-v1" data-mode="all"><button class="chip" data-fill="안녕? 나는 광진구에 사는 ○○○이야. 너는 나한테 어떤 도움을 줄 수 있는지, 아주 쉽게 세 가지만 알려 줘.">첫 인사</button><button class="chip" data-fill="오늘 저녁 반찬이 고민이야. 냉장고에 두부, 애호박, 계란이 있어. 30분 안에 만들 수 있는 반찬 두 가지만 알려 줘.">오늘 반찬</button><button class="chip" data-fill="우리 모임 회의에서 나온 얘기를 두서없이 말할게. 다 들은 뒤에 정한 것, 할 일, 누가 할지로 나눠서 정리해 줘.">두서없이 말하기</button></div>
+    <div class="prompt"><textarea id="p-v1" rows="4" aria-label="말로 걸 문장">안녕? 나는 광진구에 사는 ○○○이야. 너는 나한테 어떤 도움을 줄 수 있는지, 아주 쉽게 세 가지만 알려 줘.</textarea><button class="copy" data-copy="p-v1">복사</button></div>
+  </div>
+  <div class="block"><h4>답이 마음에 안 들면, 이어서 한마디</h4>
+    <div class="line-copy"><span>더 짧게 세 줄로</span><button data-copytext="더 짧게 세 줄로">복사</button></div><div class="line-copy"><span>더 쉽게 말해 줘</span><button data-copytext="더 쉽게 말해 줘">복사</button></div><div class="line-copy"><span>다른 걸로 하나 더</span><button data-copytext="다른 걸로 하나 더">복사</button></div>
+    <ul class="tips" style="margin-top:12px">
+      <li>식당에서 "덜 맵게 해 주세요" 하듯이 계속 주문하면 됩니다.</li>
+      <li>말로 나눈 대화는 끝나면 채팅에 글로 남습니다. 무료 계정은 음성 대화에 하루 한도가 있습니다.</li>
+    </ul></div>
+
+  <button class="done" data-step="s1" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s2">
+  <div class="step-head"><div class="num">2</div><div><h3>찍어서 물어보기</h3><p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> 앱 → 입력창 왼쪽 ＋ → 카메라 또는 사진 · 무료</p></div></div>
+
+  <div class="block"><h4>사진을 올리고 이렇게 물어보세요</h4>
+    <div class="chips" data-target="p-ph" data-mode="all"><button class="chip" data-fill="이 사진에 적힌 내용을 쉽게 설명해 줘. 내가 꼭 챙길 것만 세 줄로.">약 봉투 · 안내문</button><button class="chip" data-fill="이 안내문에서 신청 기간, 대상, 준비물, 신청하는 곳만 뽑아서 표로 정리해 줘. 내가 해당되는지 물어볼 것이 있으면 먼저 물어봐 줘.">구청 · 주민센터 안내문</button><button class="chip" data-fill="이 고지서에서 언제까지 얼마를 내야 하는지 알려 줘. 날짜와 금액은 표로 정리해 줘.">고지서</button><button class="chip" data-fill="이 버튼들이 각각 무슨 기능인지 쉬운 말로 알려 줘. 자주 쓰는 것 세 개만 먼저.">가전제품 버튼</button><button class="chip" data-fill="이 메뉴판을 우리말로 옮겨 줘. 맵지 않은 것 두 가지만 골라 줘.">메뉴판 · 외국어</button></div>
+    <div class="prompt"><textarea id="p-ph" rows="4" aria-label="사진과 함께 보낼 문장">이 사진에 적힌 내용을 쉽게 설명해 줘. 내가 꼭 챙길 것만 세 줄로.</textarea><button class="copy" data-copy="p-ph">복사</button></div>
+  </div>
+  <div class="block"><h4>답을 받으면, 이어서 한마디</h4>
+    <div class="line-copy"><span>모르는 낱말은 풀어서 말해 줘</span><button data-copytext="모르는 낱말은 풀어서 말해 줘">복사</button></div><div class="line-copy"><span>날짜와 금액은 표로 정리해 줘</span><button data-copytext="날짜와 금액은 표로 정리해 줘">복사</button></div><div class="line-copy"><span>내가 지금 해야 할 일만 순서대로</span><button data-copytext="내가 지금 해야 할 일만 순서대로">복사</button></div>
+    <ul class="tips" style="margin-top:12px">
+      <li>약 · 돈 · 계약처럼 중요한 내용은 <b>원문과 한 번 더</b> 맞춰 보세요. 약은 약사님께 다시 확인합니다.</li>
+      <li>주민등록번호와 계좌번호는 <b>가리고</b> 찍습니다. 다른 사람 얼굴이 나온 사진은 올리지 않습니다.</li>
+      <li>무료 계정은 사진 올리기에 하루 횟수 제한이 있습니다. 다 쓰면 내일 다시 됩니다.</li>
+    </ul></div>
+
+  <button class="done" data-step="s2" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s3">
+  <div class="step-head"><div class="num">3</div><div><h3>내 챗GPT 설정 세 가지</h3><p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> 앱 → 왼쪽 위 메뉴 → 맨 아래 내 이름 · 한 번만 해 두면 됩니다</p></div></div>
+
+  <div class="block"><h4>① 학습에 쓰지 않게</h4>
+    <p class="path">설정 → 기록 및 데이터 → <b>'모두를 위한 모델 개선' 끄기</b></p>
+    <p class="hint">앱 버전에 따라 메뉴 이름이 '데이터 제어'일 수 있습니다.</p>
+    <figure><img src="img/set_1_training.png" alt="챗GPT 앱 설정에서 모두를 위한 모델 개선을 끄는 순서" loading="lazy" width="1100" height="575"><figcaption>메뉴 → 내 이름 → 기록 및 데이터 → 맨 위 스위치 끄기</figcaption></figure></div>
+  <div class="block"><h4>② 메모리 확인</h4>
+    <p class="path">설정 → 메모리 → <b>'메모리 요약' 열어 보기</b></p>
+    <p class="hint">AI가 나에 대해 기억하는 내용이 적혀 있습니다. 남기기 싫은 내용은 지우고, 필요하면 메모리를 끕니다.</p>
+    <figure><img src="img/set_2_memory.png" alt="챗GPT 앱 설정에서 메모리 요약을 여는 순서" loading="lazy" width="1100" height="576"><figcaption>메뉴 → 내 이름 → 메모리 → 메모리 요약</figcaption></figure></div>
+  <div class="block"><h4>③ 임시 채팅</h4>
+    <p class="path">대화창 오른쪽 위 아이콘 → <b>임시 채팅</b></p>
+    <p class="hint">대화 목록과 메모리에 남지 않습니다. 다만 안전 확인용으로 최대 30일 보관될 수 있으니, 임시 채팅에도 주민번호·계좌 같은 개인정보는 넣지 않습니다.</p>
+    <figure><img src="img/set_3_temp.png" alt="챗GPT 앱에서 임시 채팅을 켜는 순서" loading="lazy" width="1100" height="565"><figcaption>오른쪽 위 아이콘 → 임시 채팅</figcaption></figure></div>
+  <div class="block"><h4>하나 더: 사용자 지침 써 두기</h4>
+    <p class="hint" style="margin-bottom:8px">프로필 → 개인 설정 → 개인 맞춤 설정. 한 번 써 두면 모든 대화에 적용됩니다.</p>
+    <div class="chips" data-target="p-inst" data-mode="all"><button class="chip" data-fill="나는 광진구에 사는 60대야. 답은 핵심 세 줄로 먼저 말하고, 자세한 건 그 다음에 써 줘. 어려운 말과 영어는 괄호로 풀어 줘. 날짜·금액·전화번호는 어디서 나온 정보인지 함께 알려 줘.">60대 시민</button><button class="chip" data-fill="나는 대학교 2학년이야. 답은 핵심 세 줄로 먼저 말하고, 예시는 내 전공으로 들어 줘. 모르는 내용은 모른다고 말하고, 숫자와 날짜는 어디서 나온 정보인지 함께 알려 줘.">대학생</button><button class="chip" data-fill="나는 사무직 직장인이야. 답은 결론부터 세 줄로, 필요하면 표로 정리해 줘. 모르는 숫자는 '확인 필요'라고 적어 줘.">직장인</button><button class="chip" data-fill="나는 작은 가게를 하는 사장이야. 답은 쉬운 말로 세 줄 먼저, 바로 쓸 수 있는 문장으로 써 줘. 가격·날짜는 내가 준 것만 쓰고, 없으면 물어봐 줘.">사장님</button></div>
+    <div class="prompt"><textarea id="p-inst" rows="5" aria-label="사용자 지침 문장">나는 광진구에 사는 60대야. 답은 핵심 세 줄로 먼저 말하고, 자세한 건 그 다음에 써 줘. 어려운 말과 영어는 괄호로 풀어 줘. 날짜·금액·전화번호는 어디서 나온 정보인지 함께 알려 줘.</textarea><button class="copy" data-copy="p-inst">복사</button></div>
+  </div>
+  <div class="block"><h4>해 볼 만한 놀이</h4>
+    <div class="line-copy"><span>네가 나에 대해 알고 있는 걸 바탕으로 동물을 한 마리 그려 주고, 왜 그렇게 그렸는지 설명해 줘.</span><button data-copytext="네가 나에 대해 알고 있는 걸 바탕으로 동물을 한 마리 그려 주고, 왜 그렇게 그렸는지 설명해 줘.">복사</button></div>
+    <p class="hint" style="margin-top:8px">나를 잘 아는 AI는 편합니다. 그만큼 내 정보가 쌓여 있다는 뜻이니 가끔 열어 보세요. 화면은 강사 계정(유료)이라 무료 계정은 메뉴 모양이 조금 다를 수 있습니다.</p></div>
+
+  <button class="done" data-step="s3" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s4">
+  <div class="step-head">
+    <div class="num">4</div>
+    <div>
+      <h3>AI가 먼저 묻게 하기 (ABA)</h3>
+      <p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> · 무료 (제미나이 · 클로드에서도 됩니다)</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h4>따라 할 문장</h4>
+    <div class="chips" data-target="p-s4" data-mode="line1">
+      <button class="chip" data-fill="기말 발표 자료를 만들려고 해요.">학생</button>
+      <button class="chip" data-fill="연말 송년회 공지를 쓰려고 해요.">직장인</button>
+      <button class="chip" data-fill="단골손님께 연말 문자를 보내려고 해요.">사장님</button>
+      <button class="chip" data-fill="주말에 손주와 갈 어린이대공원 나들이를 짜려고 해요.">부모님 · 어르신</button>
+    </div>
+    <div class="prompt">
+      <textarea id="p-s4" rows="4" aria-label="ABA 문장" data-tail="바로 답하지 말고, 좋은 결과를 만드는 데 꼭 필요한 질문을 먼저 3개만 해 주세요.">[하고 싶은 일]을 하려고 해요.
+바로 답하지 말고, 좋은 결과를 만드는 데 꼭 필요한 질문을 먼저 3개만 해 주세요.</textarea>
+      <button class="copy" data-copy="p-s4">복사</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h4>이렇게 하면 됩니다</h4>
+    <ul class="tips">
+      <li>AI가 질문을 하면 <b>번호만 골라</b> 답하세요.</li>
+      <li>글자 수, 말투 같은 <b>조건은 내가</b> 정해서 덧붙입니다. 예: "90자 안쪽으로 써 주세요."</li>
+      <li>마음에 드는 안이 여러 개면 "두 가지 버전으로 써 주세요"라고 하세요.</li>
+    </ul>
+  </div>
+
+  
+
+  <button class="done" data-step="s4" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s5">
+  <div class="step-head"><div class="num">5</div><div><h3>깊이 생각하게 하기 (싱크)</h3><p class="where">어디서: 입력창 왼쪽 ＋ → <b>더 깊이 생각하기</b> · 컴퓨터는 입력창 오른쪽 Think</p></div></div>
+
+  <div class="block"><h4>이럴 때 켜세요</h4>
+    <ul class="tips">
+      <li>조건이 여러 개일 때, 계산이나 비교가 필요할 때, 한 번 틀리면 고치기 번거로울 때.</li>
+      <li>간단한 질문, 번역, 맞춤법에는 끄는 편이 빠릅니다.</li>
+      <li>무료 계정은 <b>새 채팅을 열면 다시 꺼집니다.</b> 필요할 때마다 켜세요.</li>
+    </ul></div>
+  <div class="block"><h4>켜고 나서 맡겨 볼 일</h4>
+    <div class="chips" data-target="p-th" data-mode="all"><button class="chip" data-fill="부모님(70대)과 초등학생 아이가 함께 가는 강릉 1박 2일 일정을 짜 줘.
+- 동서울터미널에서 오전 9시 출발, 다음 날 오후 6시까지 돌아오기
+- 부모님은 한 번에 30분 이상 걷기 어려움
+- 아이는 오후 2시쯤 쉬는 시간 필요
+- 하루 차 이동은 2시간 이내
+표로 주고, 조건을 다 지켰는지 마지막에 확인해 줘.">가족 여행</button><button class="chip" data-fill="다음 주 기말 공부 시간표를 짜 줘.
+- 과목은 [과목 3개], 시험은 [요일]
+- 평일은 저녁 7~11시만 가능
+- 한 과목을 하루 2시간 넘게 하지 않게
+- 시험 전날은 그 과목만
+표로 주고, 조건을 다 지켰는지 마지막에 확인해 줘.">공부 시간표</button><button class="chip" data-fill="다음 달 우리 가게 근무표를 짜 줘.
+- 평일 점심 11~14시는 2명 필요
+- 매주 화요일은 휴무
+- 직원 A는 주 3일만, 직원 B는 주말 불가
+- 한 사람이 6일 연속 일하지 않게
+표로 주고, 조건을 다 지켰는지 마지막에 확인해 줘.">가게 근무표</button></div>
+    <div class="prompt"><textarea id="p-th" rows="8" aria-label="깊이 생각하기 문장">부모님(70대)과 초등학생 아이가 함께 가는 강릉 1박 2일 일정을 짜 줘.
+- 동서울터미널에서 오전 9시 출발, 다음 날 오후 6시까지 돌아오기
+- 부모님은 한 번에 30분 이상 걷기 어려움
+- 아이는 오후 2시쯤 쉬는 시간 필요
+- 하루 차 이동은 2시간 이내
+표로 주고, 조건을 다 지켰는지 마지막에 확인해 줘.</textarea><button class="copy" data-copy="p-th">복사</button></div>
+    <p class="hint">[ ] 자리와 조건은 내 사정에 맞게 고쳐 쓰세요. 마지막 줄 "조건을 다 지켰는지 확인해 줘"가 핵심입니다.</p>
+  </div>
+  <details class="real"><summary>화면으로 보기: 어디서 켜나요</summary><div class="real-body">
+    <p class="hint" style="margin-bottom:12px">그림을 누르면 크게 볼 수 있어요.</p>
+    <div class="grid2">
+      <figure><img src="img/think_1_plus.png" alt="입력창 왼쪽 더하기 메뉴의 더 깊이 생각하기" loading="lazy" width="460" height="428"><figcaption><b>①</b> ＋ → 더 깊이 생각하기</figcaption></figure>
+      <figure><img src="img/think_2_on.png" alt="입력창에 계기판 모양이 생긴 화면" loading="lazy" width="460" height="365"><figcaption><b>②</b> 계기판 모양 = 켜짐</figcaption></figure>
+    </div>
+    <div style="margin-top:20px"><figure><img src="img/think_0_pc.png" alt="컴퓨터 화면 입력창 오른쪽의 Think 단추, 꺼진 상태와 켠 상태" loading="lazy" width="785" height="152"><figcaption><b>컴퓨터 화면.</b> 입력창 오른쪽 Think 단추. 위는 꺼진 상태, 아래는 켠 상태입니다.</figcaption></figure></div>
+    <p class="hint">챗GPT 무료 계정 · 2026년 11월 4일 강사 촬영 · 유료 계정은 켜고 끄는 대신 생각의 깊이를 막대로 고릅니다</p>
+  </div></details>
+
+  <button class="done" data-step="s5" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s6">
+  <div class="step-head"><div class="num">6</div><div><h3>답 대신 퀴즈 받기</h3><p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> · 무료 · AI를 과외 선생님으로 씁니다</p></div></div>
+
+  <div class="block"><h4>따라 할 문장</h4>
+    <div class="chips" data-target="p-qz" data-mode="all"><button class="chip" data-fill="나는 [나이대]이고 '문자 사기 예방법'을 공부하고 있어. 설명부터 하지 말고, 내가 제대로 아는지 확인하는 퀴즈를 하나씩만 내 줘. 내가 답하면 맞았는지 알려 주고, 왜 그런지 쉽게 설명해 줘.">문자 사기 예방법</button><button class="chip" data-fill="나는 [나이대]이고 '키오스크 주문하는 법'을 공부하고 있어. 설명부터 하지 말고, 내가 제대로 아는지 확인하는 퀴즈를 하나씩만 내 줘. 내가 답하면 맞았는지 알려 주고, 왜 그런지 쉽게 설명해 줘.">키오스크 주문</button><button class="chip" data-fill="나는 [나이대]이고 '스마트폰 사진 정리하는 법'을 공부하고 있어. 설명부터 하지 말고, 내가 제대로 아는지 확인하는 퀴즈를 하나씩만 내 줘. 내가 답하면 맞았는지 알려 주고, 왜 그런지 쉽게 설명해 줘.">스마트폰 사진 정리</button><button class="chip" data-fill="나는 [나이대]이고 '[배우고 싶은 것]'을 공부하고 있어. 설명부터 하지 말고, 내가 제대로 아는지 확인하는 퀴즈를 하나씩만 내 줘. 내가 답하면 맞았는지 알려 주고, 왜 그런지 쉽게 설명해 줘.">직접 쓰기</button></div>
+    <div class="prompt"><textarea id="p-qz" rows="6" aria-label="퀴즈 부탁 문장">나는 [나이대]이고 '문자 사기 예방법'을 공부하고 있어. 설명부터 하지 말고, 내가 제대로 아는지 확인하는 퀴즈를 하나씩만 내 줘. 내가 답하면 맞았는지 알려 주고, 왜 그런지 쉽게 설명해 줘.</textarea><button class="copy" data-copy="p-qz">복사</button></div>
+    <p class="hint">[나이대] 자리는 '60대'처럼 고쳐 쓰세요.</p>
+  </div>
+  <div class="block"><h4>이렇게 하면 됩니다</h4>
+    <ul class="tips">
+      <li><b>틀려도 됩니다.</b> 틀린 이유를 듣고 내 말로 다시 설명해 보면 내 것이 됩니다.</li>
+      <li>퀴즈가 누르는 카드로 나오면 보기를 누르고, 글로 나오면 번호나 글자로 답하세요.</li>
+      <li>AI가 낸 정답도 틀릴 수 있습니다. 돈과 건강이 걸린 내용은 공식 안내와 한 번 더 맞춰 보세요.</li>
+    </ul>
+    <div class="line-copy" style="margin-top:12px"><span>한 문제 더, 조금 어렵게</span><button data-copytext="한 문제 더, 조금 어렵게">복사</button></div><div class="line-copy"><span>방금 내용을 내가 설명해 볼게. 틀린 데를 짚어 줘</span><button data-copytext="방금 내용을 내가 설명해 볼게. 틀린 데를 짚어 줘">복사</button></div>
+  </div>
+  <details class="real"><summary>강사가 실제로 한 화면 보기</summary><div class="real-body">
+    <p class="hint" style="margin-bottom:12px">그림을 누르면 크게 볼 수 있어요.</p>
+    <figure><img src="img/quiz_1_card.png" alt="챗GPT가 낸 문자 사기 퀴즈: 택배 주소 수정 문자를 받았을 때 가장 안전한 행동 고르기" loading="lazy" width="1000" height="707"><figcaption><b>① AI가 낸 퀴즈.</b> 택배 주소를 고치라는 문자를 받았을 때 어떻게 할지 네 가지 중에 고릅니다.</figcaption></figure>
+    <figure><img src="img/quiz_2_feedback.png" alt="보기 C를 골랐을 때: 정답 B는 초록, 고른 답 C는 빨강, 각각 이유 한 줄" loading="lazy" width="1000" height="476"><figcaption><b>② 일부러 틀려 봤습니다.</b> 정답은 초록, 내가 고른 답은 빨강으로 표시하고 이유를 한 줄씩 알려 줍니다.</figcaption></figure>
+    <p class="hint">챗GPT · 2026년 11월 17일 강사 실행</p>
+  </div></details>
+
+  <button class="done" data-step="s6" aria-pressed="false">해 봤어요</button>
+</section>
+
+<section class="step" id="s7">
+  <div class="step-head"><div class="num">7</div><div><h3>그림 한 장 그려 보기</h3><p class="where">어디서: <a href="https://chatgpt.com" target="_blank" rel="noopener">챗GPT</a> · 무료 계정은 하루에 몇 장만 됩니다</p></div></div>
+
+  <div class="block"><h4>따라 할 문장</h4>
+    <div class="chips" data-target="p-dr" data-mode="all"><button class="chip" data-fill="옛 수묵 산수화 느낌으로, 아차산에서 내려다본 겨울 한강 풍경을 그려 줘. 소나무와 굽이치는 강, 강 건너 마을이 보이게, 먹색과 옅은 색으로, 가로로 길게.">수묵화 아차산</button><button class="chip" data-fill="여덟 살 조카 생일 카드에 넣을 그림을 그려 줘. 귀여운 공룡이 생일 케이크를 들고 웃고 있는 모습, 밝은 색으로, 글자는 넣지 말고.">생일 카드</button><button class="chip" data-fill="(내 얼굴 사진을 올리고) 이 사진 속 사람을 따뜻한 동화책 그림처럼 바꿔 줘. 얼굴 느낌은 그대로, 배경은 가을 공원으로.">내 사진을 동화책 그림으로</button><button class="chip" data-fill="(종이에 대충 그린 배치 그림을 찍어 올리고) 이 그림 배치대로 '[행사 이름]' 세로 포스터를 만들어 줘. 따뜻한 가을 분위기로. 그림 속 괄호 안 글자는 설명이니 넣지 마.">손그림을 포스터로</button></div>
+    <div class="prompt"><textarea id="p-dr" rows="5" aria-label="그림 부탁 문장">옛 수묵 산수화 느낌으로, 아차산에서 내려다본 겨울 한강 풍경을 그려 줘. 소나무와 굽이치는 강, 강 건너 마을이 보이게, 먹색과 옅은 색으로, 가로로 길게.</textarea><button class="copy" data-copy="p-dr">복사</button></div>
+  </div>
+  <div class="block"><h4>나온 그림은 말로 고칩니다</h4>
+    <div class="line-copy"><span>색을 조금 더 밝게</span><button data-copytext="색을 조금 더 밝게">복사</button></div><div class="line-copy"><span>해 질 녘 노을로</span><button data-copytext="해 질 녘 노을로">복사</button></div><div class="line-copy"><span>글자는 빼고</span><button data-copytext="글자는 빼고">복사</button></div>
+    <ul class="tips" style="margin-top:12px">
+      <li>무료는 하루 장수가 정해져 있으니 <b>한 장을 정성껏</b> 부탁하세요. 다 쓰면 내일 다시 됩니다.</li>
+      <li>사진은 입력칸 왼쪽 ＋ 버튼으로 올립니다. <b>다른 사람 얼굴 사진은 올리지 않습니다.</b></li>
+      <li>포스터 속 날짜·전화번호·QR은 가짜일 수 있습니다. 쓰기 전에 직접 확인하세요.</li>
+    </ul></div>
+  
+
+  <button class="done" data-step="s7" aria-pressed="false">해 봤어요</button>
+</section>
+
+<!-- 3층: 이럴 땐 이것 -->
+<section class="sec" aria-labelledby="t-tool">
+  <h2 id="t-tool">이럴 땐 이것</h2>
+  <p class="sub">내 일에서 챗GPT 기능으로 · 지시서에 넣는 이 한 줄은 도구가 바뀌어도 남습니다</p>
+  <div class="rows">
+    <div class="row"><div class="who">학생</div>
+      <dl><dt>이런 일</dt><dd>강의 자료 복습 · 발표 준비</dd><dt>켤 기능</dt><dd>싱크 · 사진 올리기</dd></dl>
+      <div class="line-copy"><span>자료에 없는 내용은 없다고 말해 줘</span><button data-copytext="자료에 없는 내용은 없다고 말해 줘">복사</button></div></div>
+    <div class="row"><div class="who">직장인</div>
+      <dl><dt>이런 일</dt><dd>보고서 · 공지 · 표 정리</dd><dt>켤 기능</dt><dd>싱크 · 임시 채팅</dd></dl>
+      <div class="line-copy"><span>모르는 숫자는 '확인 필요'라고 적어 줘</span><button data-copytext="모르는 숫자는 '확인 필요'라고 적어 줘">복사</button></div></div>
+    <div class="row"><div class="who">사장님</div>
+      <dl><dt>이런 일</dt><dd>손님 문자 · 리뷰 답글 · 포스터</dd><dt>켤 기능</dt><dd>마이크 · 이미지</dd></dl>
+      <div class="line-copy"><span>바로 쓰지 말고 먼저 물어봐 줘</span><button data-copytext="바로 쓰지 말고 먼저 물어봐 줘">복사</button></div></div>
+    <div class="row"><div class="who">부모님 · 어르신</div>
+      <dl><dt>이런 일</dt><dd>오늘 반찬 · 안내문 읽기 · 생일 카드</dd><dt>켤 기능</dt><dd>음성 대화 · 사진 찍어 묻기</dd></dl>
+      <div class="line-copy"><span>중학생도 알아듣게 세 줄로</span><button data-copytext="중학생도 알아듣게 세 줄로">복사</button></div></div>
+  </div>
+</section>
+
+<!-- 지켜 주세요 -->
+<section class="sec" aria-labelledby="t-safe">
+  <h2 id="t-safe">이것만은 지켜 주세요</h2>
+  <p class="sub">AI와 오래 가는 세 가지 약속</p>
+  <div class="safety">
+    <div class="row"><b>넣지 말 것</b><p>주민번호 · 계좌 · 비밀번호, 남의 개인정보. 민감한 질문은 임시 채팅으로.</p></div>
+    <div class="row"><b>원문에서 확인할 것</b><p>숫자 · 날짜 · 법 · 지원금 조건은 출처를 눌러 원문으로. AI 답은 출발점입니다.</p></div>
+    <div class="row"><b>맞장구에 속지 말 것</b><p>듣기 좋은 말일수록 한 번 더. "반대 의견과 약점도 말해 줘."</p></div>
+  </div>
+  <p class="note">결제 · 송금 · 발송 버튼만큼은 끝까지 내 손에 쥐고 계세요.</p>
+</section>
+
+<section class="sec" aria-labelledby="t-story">
+  <h2 id="t-story">오늘 이야기 세 줄</h2>
+  <p class="sub">AI가 시험 문제를 푸는 세상에서, 우리에게 남는 것</p>
+  <div class="safety">
+    <div class="row"><b>답보다 이해</b><p>같은 정답지를 받아도 이해한 만큼만 실력이 됩니다. AI가 해 준 일 하나를 골라 "왜 이렇게 했을까"를 내 말로 설명해 보세요.</p></div>
+    <div class="row"><b>의심보다 절차</b><p>절차는 촘촘하게, 사람은 믿어 주기. 좋은 점수가 의심부터 받는 사회로 가지 않아야 합니다.</p></div>
+    <div class="row"><b>금지보다 쓰임</b><p>도구는 어떻게 쓰느냐에 따라 결과가 달라집니다. 같은 '찍어서 물어보기'로 우리는 약 봉투와 고지서를 읽습니다.</p></div>
+  </div>
+  <p class="note">써 본 만큼 보이던 AI는, 이제 맡겨 본 만큼 보입니다.</p>
+</section>
+
+<section class="sec" aria-labelledby="t-next">
+  <h2 id="t-next">챗GPT가 손에 익으면</h2>
+  <p class="sub">다음 도구 두 가지 · 오늘 배운 지시서 한 줄은 그대로 통합니다</p>
+<details class="more"><summary>클로드: 말로 부탁해서 작은 앱 만들기</summary><div class="more-body">
+<p class="where">어디서: <a href="https://claude.ai" target="_blank" rel="noopener">클로드</a> (claude.ai · 앱) · 무료로 시작</p>
+
+  <div class="block">
+    <h4>따라 할 문장</h4>
+    <div class="chips" data-target="p-s2" data-mode="all">
+      <button class="chip" data-fill="우리 가게에서 쓸 '단골 도장판' 웹 앱을 만들어 주세요. 손님 이름과 전화번호 뒷자리 4자리로 찾고, 올 때마다 도장 1개를 찍고, 10개가 모이면 '서비스'를 크게 보여 주세요. 가게 일을 하며 휴대폰으로 쓸 거라 글자와 버튼은 크고 단순하게, 예시는 가상 손님 5명으로 넣어 주세요.">사장님</button>
+      <button class="chip" data-fill="우리 조에서 쓸 '발표 순서 뽑기' 웹 앱을 만들어 주세요. 조원 이름을 넣으면 발표 순서를 무작위로 정하고, 각자 맡은 부분을 옆에 적을 수 있게 해 주세요. 휴대폰으로 같이 볼 거라 글자와 버튼은 크고 단순하게, 예시는 가상 조원 5명으로 넣어 주세요.">학생</button>
+      <button class="chip" data-fill="우리 집에서 쓸 '용돈 기록장' 웹 앱을 만들어 주세요. 아이가 받은 돈과 쓴 돈을 적고, 이번 달 남은 돈을 크게 보여 주세요. 초등학생 아이가 휴대폰으로 쓸 거라 글자와 버튼은 크고 단순하게, 예시는 가상 기록 5개로 넣어 주세요.">부모님</button>
+      <button class="chip" data-fill="우리 독서 모임에서 쓸 '출석 체크' 웹 앱을 만들어 주세요. 회원 이름을 누르면 오늘 출석이 찍히고, 이번 달 출석 횟수를 보여 주세요. 휴대폰으로 쓸 거라 글자와 버튼은 크고 단순하게, 예시는 가상 회원 6명으로 넣어 주세요.">모임 · 동아리</button>
+    </div>
+    <div class="prompt">
+      <textarea id="p-s2" rows="6" aria-label="앱 부탁 문장">[어디서] 쓸 '[앱 이름]' 웹 앱을 만들어 주세요. [하는 일 두세 가지]. [누가] 휴대폰으로 쓸 거라 글자와 버튼은 크고 단순하게, 예시는 가상 데이터로 넣어 주세요.</textarea>
+      <button class="copy" data-copy="p-s2">복사</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h4>다 만들고 나면, 한 줄 더</h4>
+    <div class="line-copy"><span>이 앱에서 아직 정하지 않은 것과 조심할 점을 알려 줘.</span><button data-copytext="이 앱에서 아직 정하지 않은 것과 조심할 점을 알려 줘.">복사</button></div>
+    <ul class="tips" style="margin-top:12px">
+      <li>누가 · 어디서 · 어떤 조건으로 쓰는지 적을수록 화면이 그 사람에게 맞춰집니다.</li>
+      <li>조건을 자세히 적으면 AI가 묻지 않고 바로 만들기도 합니다. 막막하면 1번처럼 "먼저 물어봐 줘"를 붙이세요.</li>
+      <li>이런 앱의 기록은 <b>그 휴대폰 브라우저에만</b> 저장될 수 있습니다. 실제 전화번호 전체나 주민번호는 넣지 마세요.</li>
+    </ul>
+  </div>
+</div></details>
+
+
+<details class="more"><summary>제미나이 노트북: 내 자료 안에서만 답 받기</summary><div class="more-body">
+<p class="where">어디서: <a href="https://notebooklm.google.com" target="_blank" rel="noopener">제미나이 노트북</a> (옛 노트북LM) · 구글 계정 · 무료로 시작</p>
+
+  <div class="block">
+    <h4>순서</h4>
+    <ol class="tips">
+      <li><b>새 노트북</b>을 만들고 <b>소스 추가</b>로 자료를 넣습니다. PDF, 웹사이트 주소, 유튜브, 복사한 글 모두 됩니다.</li>
+      <li>아래 문장으로 묻습니다. 답의 작은 숫자를 누르면 <b>원문 문장</b>이 나옵니다.</li>
+      <li>오른쪽 <b>스튜디오</b>에서 오디오, 마인드맵을 눌러 봅니다.</li>
+    </ol>
+    <p class="note">자료가 없다면: 요즘 궁금한 기사 두세 개의 주소를 넣어 보세요. 듣기만 해도 되는 요약 방송이 됩니다.</p>
+  </div>
+
+  <div class="block">
+    <h4>물어볼 문장</h4>
+    <div class="chips" data-target="p-s3" data-mode="slot" data-slot="[누구]">
+      <button class="chip" data-fill="광진구민">구민</button>
+      <button class="chip" data-fill="대학생">대학생</button>
+      <button class="chip" data-fill="우리 가게">가게</button>
+      <button class="chip" data-fill="우리 아이와 부모">가족</button>
+    </div>
+    <div class="prompt">
+      <textarea id="p-s3" rows="5" aria-label="노트북 질문 문장" data-template="이 자료를 근거로, [누구]에게 달라질 일 3가지와 아직 정해지지 않은 것 2가지를 표 하나로 짧게 정리해 주세요. 각 줄에 어느 자료에서 나온 내용인지 표시해 주세요.">이 자료를 근거로, [누구]에게 달라질 일 3가지와 아직 정해지지 않은 것 2가지를 표 하나로 짧게 정리해 주세요. 각 줄에 어느 자료에서 나온 내용인지 표시해 주세요.</textarea>
+      <button class="copy" data-copy="p-s3">복사</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h4>오디오 만들 때 적을 한 줄</h4>
+    <p class="hint" style="margin-bottom:8px">스튜디오 → AI 오디오 오버뷰 → 형식 '요약', 언어 '한국어' → 맨 아래 칸에 적습니다.</p>
+    <div class="line-copy"><span>[누구] 입장에서, [무엇이 달라지는지] 쉬운 말로 설명해 주세요.</span><button data-copytext="[누구] 입장에서, [무엇이 달라지는지] 쉬운 말로 설명해 주세요.">복사</button></div>
+    <div class="line-copy"><span>자료에 없는 내용은 없다고 말해 줘.</span><button data-copytext="자료에 없는 내용은 없다고 말해 줘.">복사</button></div>
+  </div>
+</div></details>
+
+
+</section>
+
+<!-- 더 해 보기 -->
+<section class="sec" aria-labelledby="t-more">
+  <h2 id="t-more">더 해 보기</h2>
+  <p class="sub">시간이 있을 때 하나씩</p>
+
+  <details class="more">
+    <summary>사장님 숙제: AI에게 우리 가게를 물어보세요</summary>
+    <div class="more-body">
+      <p>손님보다 손님의 AI가 먼저 고르는 시대입니다. 우리 가게가 AI의 답 안에 있는지 확인해 보세요.</p>
+      <div class="line-copy"><span>광진구 [동네 이름]에서 [업종]을 찾는 사람에게 세 곳을 추천해 줘. 고른 이유도 알려 줘.</span><button data-copytext="광진구 [동네 이름]에서 [업종]을 찾는 사람에게 세 곳을 추천해 줘. 고른 이유도 알려 줘.">복사</button></div>
+      <div class="line-copy"><span>(우리 가게가 없다면) [우리 가게 이름]은 왜 빠졌을까? 손님이 비교할 수 있게 무엇을 더 적어 두면 좋을지 세 가지만 알려 줘.</span><button data-copytext="[우리 가게 이름]은 왜 빠졌을까? 손님이 비교할 수 있게 무엇을 더 적어 두면 좋을지 세 가지만 알려 줘.">복사</button></div>
+      <ol>
+        <li><b>숫자를 가진 문장으로:</b> '정성 가득' 대신 '매일 아침 무친 나물 12가지'</li>
+        <li><b>기계가 읽는 구조로:</b> 메뉴 · 가격 · 영업시간은 사진 말고 글자로</li>
+        <li><b>공신력 있는 출처 위에:</b> 지도 앱 · 리뷰 · 지역 언론에 같은 정보를 한 벌씩</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="more">
+    <summary>프롬프트 자판기: 프롬프트도 AI에게</summary>
+    <div class="more-body">
+      <p>자주 하는 일이라면 지시서 쓰는 일까지 AI에게 맡기세요. [하고 싶은 일]만 바꿔 넣으면 됩니다.</p>
+      <div class="prompt">
+        <textarea id="p-vend" rows="9" aria-label="프롬프트 자판기">너는 프롬프트 설계자야. 내가 [하고 싶은 일]을 AI에게 시킬 때 쓸 프롬프트를 만들어 줘.
+- 먼저 좋은 프롬프트를 쓰는 데 필요한 정보를 나에게 하나씩 질문해 줘(최대 5개).
+- 답을 다 들으면, 목표·맥락·자료·조건·형식·기준 6칸 구조로 프롬프트를 써줘.
+- 내가 바꿔 쓸 부분은 [대괄호]로 표시해 줘.
+- 마지막에 이 프롬프트가 실패할 수 있는 경우 2가지와, 그걸 막는 문장을 붙여줘.</textarea>
+        <button class="copy" data-copy="p-vend">복사</button>
+      </div>
+      <a class="btn-link" href="https://socialkim.github.io/ai2027/prompt/" target="_blank" rel="noopener">명세 6칸 조립기 열기 ↗</a>
+    </div>
+  </details>
+
+</section>
+
+<section class="sec" aria-labelledby="t-follow">
+  <h2 id="t-follow">강의가 끝나도 이어집니다</h2>
+  <p class="sub">매주 새 AI 소식을 받아 보는 두 가지 방법 · 둘 다 무료입니다</p>
+  <div class="follow">
+    <div class="fc">
+      <div class="k">유튜브</div>
+      <h3>김덕진의 뉴스덕</h3>
+      <p>한 주의 AI · IT 뉴스를 쉽게 풀어 드립니다. 매주 월요일 밤 8시 라이브. 구독해 두면 알림이 옵니다.</p>
+      <a class="go yt" href="https://www.youtube.com/@newsduk?sub_confirmation=1" target="_blank" rel="noopener">뉴스덕 구독하기 ↗</a>
+    </div>
+    <div class="fc">
+      <div class="k">카카오톡 오픈채팅</div>
+      <h3>김덕진의 AI 큐레이션</h3>
+      <p>챙겨 볼 만한 AI 소식을 골라 올려 드리는 방입니다.</p>
+      <a class="go ka" href="https://open.kakao.com/o/gQiVg8Bh" target="_blank" rel="noopener">오픈채팅방 들어가기 ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="bookad" aria-label="책 안내">
+  <img src="img/book_ai2027.jpg" alt="『AI 2027 트렌드&amp;활용백과』 책 표지" width="360" height="438" loading="lazy">
+  <div>
+    <div class="k">오늘 이야기는 이 책에 들어 있습니다</div>
+    <h3>『AI 2027 트렌드&amp;활용백과』</h3>
+    <p>김덕진 지음 · 스마트북스 · 11월 2일 출간. 앞쪽은 2027년 AI 트렌드 10가지, 뒤쪽은 AI 도구 50개를 직접 써 본 활용편입니다.</p>
+    <div class="bt">
+      <a class="buy" href="https://product.kyobobook.co.kr/detail/S000221773230" target="_blank" rel="noopener">교보문고에서 책 보기 ↗</a>
+      <a class="home" href="https://www.itcl.kr" target="_blank" rel="noopener">ITCL 홈페이지 ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>화면은 강사가 2026년 10~12월에 직접 실행하고 찍은 실제 화면입니다(설정 화면은 유료 계정). 가게와 손님은 모두 가상입니다.</p>
+  <p>서비스 화면과 무료 범위는 바뀔 수 있습니다.</p>
+  <p>김덕진 · IT커뮤니케이션연구소 <a href="https://www.itcl.kr" target="_blank" rel="noopener">www.itcl.kr</a> · <a href="https://open.kakao.com/o/gQiVg8Bh" target="_blank" rel="noopener">김덕진의 AI 큐레이션 오픈카톡방</a></p>
+</footer>
+
+</div>
+
+<div class="font-ctrl" aria-label="글자 크기">
+  <button type="button" data-font="-1" aria-label="글자 작게">A−</button>
+  <button type="button" data-font="1" aria-label="글자 크게">A+</button>
+</div>
+<div class="toast" id="toast" role="status">복사했어요. AI에 붙여 넣으세요</div>
+
+<script>
+(function(){
+  var mem = {};   // 저장이 막힌 브라우저에서도 이 화면 안에서는 동작
+  var store = {
+    get:function(k){ try{ var v = localStorage.getItem('gj1205_'+k); if(v !== null) return v; }catch(e){} return (k in mem) ? mem[k] : null; },
+    set:function(k,v){ mem[k] = v; try{ localStorage.setItem('gj1205_'+k, v); }catch(e){} }
+  };
+  var toastEl = document.getElementById('toast'), tt;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toastEl.classList.remove('show'); }, 1600); }
+
+  function copyText(t){
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('복사했어요. AI에 붙여 넣으세요'); }catch(e){ toast('길게 눌러 직접 복사해 주세요'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){ toast('복사했어요. AI에 붙여 넣으세요'); }, fallback);
+    } else { fallback(); }
+  }
+
+  function grow(ta){ ta.style.height='auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+  document.querySelectorAll('.prompt textarea').forEach(function(ta){ grow(ta); ta.addEventListener('input', function(){ grow(ta); }); });
+
+  // 칩: 빈칸 채우기
+  document.querySelectorAll('.chips[data-target]').forEach(function(group){
+    var ta = document.getElementById(group.dataset.target);
+    var mode = group.dataset.mode || 'hero';
+    group.querySelectorAll('.chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        group.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+        chip.setAttribute('aria-pressed','true');
+        var f = chip.dataset.fill;
+        if(mode === 'all'){ ta.value = f; }
+        else if(mode === 'slot'){ ta.value = ta.dataset.template.split(group.dataset.slot).join(f); }
+        else { ta.value = f + '\n' + ta.dataset.tail; }   // hero · line1: 첫 줄 바꾸기
+        grow(ta);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(document.getElementById(b.dataset.copy).value); });
+  });
+  document.querySelectorAll('[data-copytext]').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(b.dataset.copytext); });
+  });
+
+  // 접힌 칸을 열면 입력 상자 높이 다시 맞추기
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle', function(){ d.querySelectorAll('.prompt textarea').forEach(grow); });
+  });
+  // 화면 그림은 누르면 크게
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function(){ window.open(img.getAttribute('src'), '_blank'); });
+  });
+
+  // 진행 체크 (이 브라우저에만 저장)
+  function refresh(){
+    var n = 0;
+    ['s1','s2','s3','s4','s5','s6','s7'].forEach(function(k){
+      var on = store.get(k) === '1';
+      if(on) n++;
+      var b = document.querySelector('.done[data-step="'+k+'"]');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '해 봤어요 ✓' : '해 봤어요';
+      document.querySelector('[data-dot="'+k+'"]').classList.toggle('on', on);
+    });
+    document.getElementById('cnt').textContent = n;
+  }
+  document.querySelectorAll('.done').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.step; var on = store.get(k) === '1';
+      store.set(k, on ? '0' : '1');
+      refresh();
+      if(!on) toast('잘하셨어요!');
+    });
+  });
+  refresh();
+
+  // 글자 크기
+  var scale = parseFloat(store.get('scale') || '1') || 1;
+  function applyScale(){ document.documentElement.style.setProperty('--scale', scale); document.querySelectorAll('.prompt textarea').forEach(grow); }
+  applyScale();
+  document.querySelectorAll('[data-font]').forEach(function(b){
+    b.addEventListener('click', function(){
+      scale = Math.min(1.5, Math.max(0.9, Math.round((scale + 0.1 * parseInt(b.dataset.font,10)) * 10) / 10));
+      store.set('scale', String(scale)); applyScale();
+    });
+  });
+})();
+</script>
+</body>
+</html>
